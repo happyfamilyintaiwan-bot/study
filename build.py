@@ -204,7 +204,7 @@ FOOT = f'''</main>
   <p class="mark-f">{SITE_NAME}</p>
   <p>上過的課、公開課與自學主題，一邊學一邊整理成筆記。</p>
   <nav><a href="{BLOG}">母站 編織日和</a><a href="https://story.knittinghiyori.com/">故事</a><a href="https://tools.knittinghiyori.com/">小工具</a></nav>
-  <p class="kh-legal">本站使用 Cookie 進行流量分析（Google Analytics）與顯示廣告（Google AdSense），部分連結為聯盟連結。<a href="{PRIVACY}">隱私權政策</a></p>
+  <p class="kh-legal">本站使用 Cookie 進行流量分析（Google Analytics、Microsoft Clarity）與顯示廣告（Google AdSense），部分連結為聯盟連結。<a href="{PRIVACY}">隱私權政策</a></p>
   <small>© {YEAR} KNITTING HIYORI</small>
 </div></footer>
 <script>

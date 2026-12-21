@@ -251,7 +251,7 @@ T = {
   "btn_share": "傳給朋友", "btn_reset": "重新開始",
   "reset_q": "確定清除全部進度？清除後無法復原。", "reset_yes": "清除", "reset_no": "保留",
   "lang_link": "EN", "lang_href_rel": "/en/artists-way/abundant-studio/",
-  "legal": "本站使用 Cookie 進行流量分析（Google Analytics）與顯示廣告（Google AdSense），部分連結為聯盟連結。",
+  "legal": "本站使用 Cookie 進行流量分析（Google Analytics、Microsoft Clarity）與顯示廣告（Google AdSense），部分連結為聯盟連結。",
   "privacy_link": "隱私權政策",
  },
  "en": {
@@ -297,7 +297,7 @@ T = {
   "btn_share": "Send to a friend", "btn_reset": "Start over",
   "reset_q": "Clear all progress? This can't be undone.", "reset_yes": "Clear", "reset_no": "Keep",
   "lang_link": "中文", "lang_href_rel": "/artists-way/abundant-studio/",
-  "legal": "This site uses cookies for analytics (Google Analytics) and ads (Google AdSense), and some links are affiliate links.",
+  "legal": "This site uses cookies for analytics (Google Analytics, Microsoft Clarity) and ads (Google AdSense), and some links are affiliate links.",
   "privacy_link": "Privacy",
  },
 }

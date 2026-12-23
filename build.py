@@ -349,7 +349,7 @@ def build():
                   'datePublished': n['date'], 'author': {'@type': 'Person', 'name': 'Alison'},
                   'inLanguage': 'zh-Hant', 'url': SITE + path}
             page = head(f'{n["title"]}｜{t["name"]} 筆記｜{SITE_NAME}', n['summary'], path,
-                        f'筆記|{t["name"]}|{n["title"]}', t['id'], ld)
+                        f'study|筆記|{t["name"]}|{n["title"]}', t['id'], ld)
             page += (f'<nav class="crumb"><a href="/">學習筆記</a> › <a href="/{t["id"]}/">{E(t["name"])}</a></nav>\n'
                      f'<article class="note"><h1>{E(n["title"])}</h1><p class="date">{E(n["date"])}・{E(t["kind"])}</p>'
                      f'{src}\n{md(n["body"])}\n</article>\n')
@@ -377,7 +377,7 @@ def build():
             more = (f'<a class="btn ghost" href="{E(t["blog"])}" data-cta="blog_link" data-cta-type="article">'
                     f'先讀部落格文章{ARROW}</a>') if t.get('blog') else ''
             lst = f'<div class="empty-box"><p>這個主題的筆記還在整理中。</p>{more}</div>'
-        page = head(f'{t["full"]} 學習筆記｜{SITE_NAME}', t['desc'], path, f'筆記|{t["name"]}|主題總覽', t['id'])
+        page = head(f'{t["full"]} 學習筆記｜{SITE_NAME}', t['desc'], path, f'study|筆記|{t["name"]}|主題總覽', t['id'])
         page += (f'<nav class="crumb"><a href="/">學習筆記</a> › {E(t["name"])}</nav>\n'
                  f'<section class="topic-hero t-{t["color"]}"><span class="mark" aria-hidden="true">{E(t["mark"])}</span>'
                  f'<p class="tags"><span class="tag">{E(t["kind"])}</span><span class="tag st">{E(t["status"])}</span></p>'
@@ -413,7 +413,7 @@ def build():
     stats = (f'<ul class="facts"><li><b>{len(topics)}</b>個主題</li><li><b>{len({t["kind"] for t in topics})}</b>種學法</li>'
              + (f'<li><b>{total}</b>篇筆記</li>' if total else '<li>筆記陸續整理中</li>') + '</ul>')
     desc = '上過的課、公開課與自學的學習筆記：' + '、'.join(t['name'] for t in topics) + '，以及之後想學的新主題。'
-    page = head(f'{SITE_NAME}｜課程與自學筆記', desc, '/', '筆記|學習筆記|總覽', 'hub')
+    page = head(f'{SITE_NAME}｜課程與自學筆記', desc, '/', 'study|筆記|學習筆記|總覽', 'hub')
     order = [t for k, ts in sections for t in ts]
     toc = ''.join(f'<li><a href="{E(card_href(t, notes[t["id"]]))}" data-cta="toc_link" data-cta-type="{card_type(t, notes[t["id"]])}">'
                   f'<span class="n">{j + 1:02d}</span><span class="t">{E(t["name"])}</span><span class="k">{E(t["kind"])}</span></a></li>'
@@ -427,7 +427,7 @@ def build():
     write('/', page)
 
     # 404、sitemap、robots、manifest
-    p404 = head(f'找不到這一頁｜{SITE_NAME}', '找不到這一頁', '/404.html', '筆記|找不到頁面|404', 'hub')
+    p404 = head(f'找不到這一頁｜{SITE_NAME}', '找不到這一頁', '/404.html', 'study|筆記|404|找不到頁面', 'hub')
     p404 = p404.replace('content="index, follow, max-image-preview:large"', 'content="noindex"')
     # core §7：404 不放 canonical、OG；不放廣告單元（Drive 照放）
     p404 = re.sub(r'<link rel="canonical"[^>]*>\n|<meta (?:property="og:|name="twitter:)[^>]*>\n|<script async src="https://pagead2[^>]*></script>\n', '', p404)

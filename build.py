@@ -15,7 +15,7 @@ PRIVACY = 'https://knittinghiyori.com/privacy-policy/'
 GA_ID = 'G-ZQZHTYTRMQ'                  # GA4 評估 ID（全站共用，core §1）
 ADS_CLIENT = 'ca-pub-2022028565680247'  # AdSense 發布商 ID（全站共用）
 ADS_SLOT = '7499102019'   # study 專屬 AdSense 單元「Study-頁面底部」（core §1）；空白＝不放廣告
-DRIVE = 'https://emrld.ltd/NTgzNjI3.js?t=583627'   # study 專屬 Travelpayouts Drive（core §1）；空白＝不載入
+DRIVE = ''   # core v1.15：子網域不放 Travelpayouts Drive（舊 id NTgzNjI3 只留紀錄）；保持空白
 SPEC = 'core-v1.5/study-v0.4'
 SITE_NAME = '編織日和 · 學習筆記'
 OG_IMG = 'og-study.jpg'   # 分享縮圖 1200×630；換圖一律用新檔名，FB／LINE 才會重抓
@@ -429,7 +429,7 @@ def build():
     # 404、sitemap、robots、manifest
     p404 = head(f'找不到這一頁｜{SITE_NAME}', '找不到這一頁', '/404.html', 'study|筆記|404|找不到頁面', 'hub')
     p404 = p404.replace('content="index, follow, max-image-preview:large"', 'content="noindex"')
-    # core §7：404 不放 canonical、OG；不放廣告單元（Drive 照放）
+    # core §7：404 不放 canonical、OG；不放廣告單元
     p404 = re.sub(r'<link rel="canonical"[^>]*>\n|<meta (?:property="og:|name="twitter:)[^>]*>\n|<script async src="https://pagead2[^>]*></script>\n', '', p404)
     cards = ''.join(card(t, notes[t['id']], i, 'notfound_topic') for i, t in enumerate(order))
     sites = [('https://story.knittinghiyori.com/', '故事', 'story'), ('https://poem.knittinghiyori.com/', '詩', 'other'),
@@ -505,5 +505,4 @@ if __name__ == '__main__':
     bad += len(errs)
     print(f'\n共 {n} 頁，{bad} 個問題')
     if not ADS_SLOT: print('（提醒：ADS_SLOT 還沒填，目前不放廣告）')
-    if not DRIVE: print('（提醒：DRIVE 還沒填，目前不載 Travelpayouts）')
     sys.exit(1 if bad else 0)

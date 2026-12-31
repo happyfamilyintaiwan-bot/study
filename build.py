@@ -358,6 +358,7 @@ def build():
             write(path, page); urls.append(path)
 
     # 主題頁
+    empty = set()
     for t in topics:
         path = f'/{t["id"]}/'
         btns = ''
@@ -384,6 +385,10 @@ def build():
                  f'<h1><span class="hl">{E(t["full"])}</span></h1><p class="lead">{E(t["desc"])}</p>{btns}</section>\n'
                  f'<section class="sec"><div class="sec-h"><h2>全部筆記</h2><span class="sub">{len(notes[t["id"]])} 篇</span></div>{lst}</section>\n')
         page += ad_block() + FOOT
+        # 還沒有筆記、也沒有互動頁的主題：先不給搜尋引擎收錄，也不放進 sitemap；放進第一篇筆記後重跑就會自動打開
+        if not notes[t['id']] and not t.get('page'):
+            page = page.replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"')
+            empty.add(path)
         write(path, page); urls.append(path)
 
     # 互動頁（整頁 HTML 原樣放行；放在主題頁之後，主題資料夾才不會被蓋掉）
@@ -451,7 +456,7 @@ def build():
              '}catch(err){}})();\n</script>\n' + FOOT)
     (ROOT / '404.html').write_text(vignette(p404), encoding='utf-8')
     today = datetime.date.today().isoformat()
-    sm = ''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)
+    sm = ''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls if u not in empty)
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + sm + '</urlset>\n', encoding='utf-8')
     (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /notes/\nDisallow: /interactive/\n\nSitemap: {SITE}/sitemap.xml\n', encoding='utf-8')
@@ -467,6 +472,7 @@ def build():
 def check(urls):
     """上線前檢查（core §9 能自動查的部分）"""
     bad = 0
+    sm = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
     pages = [ROOT / 'index.html', ROOT / '404.html'] + [ROOT / u.strip('/') / 'index.html' for u in urls if u != '/']
     for p in pages:
         s = p.read_text(encoding='utf-8')
@@ -491,6 +497,10 @@ def check(urls):
         else:
             m = re.search(r'property="og:image" content="' + re.escape(SITE) + r'/([^"]+)"', s)
             if not m or not (ROOT / m.group(1)).exists(): miss.append('分享縮圖 og:image（檔案要存在）')
+        # 有 noindex 的頁面不能在 sitemap；其他頁面一定要在
+        if p.name != '404.html':
+            u = SITE + '/' + ''.join(x + '/' for x in p.parent.relative_to(ROOT).parts)
+            if ('content="noindex' in s) == (f'<loc>{u}</loc>' in sm): miss.append('noindex 和 sitemap 不一致')
         rel = p.relative_to(ROOT)
         print(('✅ ' if not miss else '❌ ') + str(rel) + ('' if not miss else '　缺：' + '、'.join(miss)))
         bad += bool(miss)

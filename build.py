@@ -384,9 +384,10 @@ def build():
                  f'<p class="tags"><span class="tag">{E(t["kind"])}</span><span class="tag st">{E(t["status"])}</span></p>'
                  f'<h1><span class="hl">{E(t["full"])}</span></h1><p class="lead">{E(t["desc"])}</p>{btns}</section>\n'
                  f'<section class="sec"><div class="sec-h"><h2>全部筆記</h2><span class="sub">{len(notes[t["id"]])} 篇</span></div>{lst}</section>\n')
-        page += ad_block() + FOOT
-        # 還沒有筆記、也沒有互動頁的主題：先不給搜尋引擎收錄，也不放進 sitemap；放進第一篇筆記後重跑就會自動打開
-        if not notes[t['id']] and not t.get('page'):
+        # 還沒有筆記、也沒有互動頁的主題：不放廣告、不給搜尋引擎收錄，也不放進 sitemap；放進第一篇筆記後重跑就會自動恢復
+        is_empty = not notes[t['id']] and not t.get('page')
+        page += ('' if is_empty else ad_block()) + FOOT
+        if is_empty:
             page = page.replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"')
             empty.add(path)
         write(path, page); urls.append(path)
